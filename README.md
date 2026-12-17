@@ -243,25 +243,41 @@ The predicted scores generally increased across the treatment conditions. P1.2 c
 
 These scores represent model-derived transcriptional similarity rather than experimentally validated measurements of drug resistance.
 
-### 9. Candidate Gene Identification
+## Discussion
 
-Logistic regression coefficients were extracted to identify genes contributing to the classification of adapted cells.
+This project investigated transcriptional adaptation in PC9 lung cancer cells in response to osimertinib treatment by integrating single-cell transcriptomic analysis, differential gene expression, pathway enrichment, and machine learning.
 
-Genes with positive model coefficients that were also shared upregulated genes in P1.2 and T1.2 were prioritized as potential adaptation-associated candidates.
+Dimensionality reduction and Leiden clustering revealed transcriptional heterogeneity among cells across experimental conditions. Hallmark gene signature analysis further characterized cellular subpopulations based on biological programs, including epithelial-mesenchymal transition (EMT), E2F targets, hypoxia, glycolysis, and oxidative phosphorylation. These analyses provided insight into potential biological processes associated with treatment-induced transcriptional changes.
 
-Examples include:
+Differential expression analysis identified 164 shared upregulated genes and 215 shared downregulated genes between the T1.2 and P1.2 conditions relative to untreated control cells. These shared genes were used to construct an adaptation-associated transcriptional signature.
 
-- TPM1
-- CCDC80
-- RHOBTB3
-- HEG1
-- GADD45A
-- DAPK1
-- CALD1
-- TGFB2
-- IGFBP7
+A logistic regression model was subsequently developed to distinguish untreated control cells from T1.2 cells using 2,000 highly variable genes selected exclusively from the training dataset. The model achieved a held-out test accuracy of 98.23% and a ROC-AUC of 0.9993, demonstrating strong transcriptional separability between the two experimental conditions within the dataset.
 
-This approach integrates statistical differential expression analysis with interpretable machine learning to prioritize genes for further biological investigation.
+Rather than using machine learning solely for classification, the trained model was applied to all 4,208 cells to investigate transcriptional adaptation across experimental conditions. The predicted probability of belonging to the T1.2 condition was used as a model-derived adaptation score.
+
+The mean adaptation score increased from 0.0163 in untreated control cells to 0.6099 in T0008, 0.7663 in T0016, and 0.9346 in T0032, before approaching 1 in subsequent treatment conditions. This pattern suggests that substantial transcriptional changes toward the T1.2 state occur relatively early across the treatment conditions.
+
+The distribution of individual adaptation scores also revealed cellular heterogeneity, suggesting that cells within the same experimental condition may exhibit different degrees of transcriptional adaptation.
+
+Understanding these transcriptional changes is important because cancer cells may activate alternative biological programs in response to therapeutic stress, potentially contributing to drug tolerance and resistance. Integrating differential expression results with machine learning feature coefficients provides an additional approach for identifying candidate genes associated with treatment adaptation.
+
+### Limitations
+
+- The classification model was evaluated using a cell-level train-test split rather than independent biological samples, which may limit its generalizability.
+- The machine learning-based adaptation score represents model-derived transcriptional similarity to T1.2 rather than a direct measurement of drug resistance.
+- The gene signature-based adaptation score was derived and evaluated using the same dataset and should therefore be considered exploratory.
+- Differential expression and pathway enrichment identify statistical associations rather than causal biological mechanisms.
+- Independent datasets and experimental validation are required to determine whether the identified genes and transcriptional programs contribute to drug tolerance or resistance.
+
+## Conclusion
+
+This project demonstrates how single-cell RNA sequencing and machine learning can be integrated to investigate treatment-associated transcriptional adaptation in lung cancer cells.
+
+By combining unsupervised clustering, biological pathway characterization, differential expression analysis, and supervised machine learning, the study characterized transcriptional heterogeneity and quantified changes toward a treatment-associated cellular state across experimental conditions.
+
+The findings suggest that substantial transcriptional adaptation may occur during earlier treatment conditions and highlight the potential of computational approaches to identify adaptation-associated genes and biological programs.
+
+Although further biological validation is necessary, this analytical framework provides a foundation for investigating cancer cell adaptation, drug tolerance, and potential mechanisms of therapeutic resistance.
 
 ## Key Findings
 
@@ -293,9 +309,3 @@ This approach integrates statistical differential expression analysis with inter
 - Seaborn
 - Leiden clustering
 - PCA and UMAP
-
-## Conclusion
-
-This project integrates single-cell transcriptomic analysis, functional enrichment, and interpretable machine learning to investigate lung cancer cellular adaptation during osimertinib treatment.
-
-The findings highlight transcriptional heterogeneity and potential changes in cellular plasticity, proliferation, and metabolism, providing candidate gene signatures for further investigation of drug adaptation.
