@@ -235,7 +235,6 @@ The predicted probability of belonging to the T1.2 condition was used as a model
 The trained logistic regression model was applied across all experimental conditions.
 
 | Condition | Mean predicted adaptation score |
-|---|---:|
 | C | 0.0163 |
 | T0008 | 0.6099 |
 | T0016 | 0.7663 |
