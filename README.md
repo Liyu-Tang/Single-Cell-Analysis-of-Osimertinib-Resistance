@@ -8,6 +8,38 @@ The objective is to characterize drug-associated cellular states, investigate bi
 
 ## Dataset
 
+## Data Availability and Reproducibility
+
+The original datasets and Hallmark gene sets are not included in this repository. They can be obtained from the following public databases.
+
+### Single-cell RNA-seq data
+
+Download the following files from [NCBI GEO – GSE247684](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247684):
+
+- `pc9_all_C_to_T1.2_P1.2.csv.gz`
+- `pc9_metadata_g1.tsv.gz`
+
+Extract the downloaded files and place them in the `data/` directory.
+
+### Hallmark gene sets
+
+Download the following human Hallmark gene sets (version 2026.1) from the [Molecular Signatures Database (MSigDB)](https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp#H) in TSV format:
+
+- HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+- HALLMARK_E2F_TARGETS
+- HALLMARK_HYPOXIA
+- HALLMARK_GLYCOLYSIS
+- HALLMARK_OXIDATIVE_PHOSPHORYLATION
+
+Place the downloaded files in the `gene_sets/` directory. Users should comply with the original data providers' licensing and usage requirements.
+
+### Running the analysis
+
+1. Clone this repository.
+2. Download the required datasets and gene sets.
+3. Install the required Python dependencies using `pip install -r requirements.txt`.
+4. Open the Jupyter notebook and run all cells sequentially.
+
 - **Source:** [GEO – GSE247684](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247684)
 - **Original expression matrix:** 15,429 genes × 11,258 cells
 - **Matched dataset:** 4,208 cells × 15,429 genes
