@@ -6,8 +6,6 @@ This project investigates transcriptional changes and cellular heterogeneity in 
 
 The objective is to characterize drug-associated cellular states, investigate biological pathways involved in treatment adaptation, identify potential adaptation-associated genes, and develop a machine learning model to quantify transcriptional adaptation across experimental conditions.
 
-## Dataset
-
 ## Data Availability and Reproducibility
 
 The original datasets and Hallmark gene sets are not included in this repository. They can be obtained from the following public databases.
@@ -39,6 +37,8 @@ Place the downloaded files in the `gene_sets/` directory. Users should comply wi
 2. Download the required datasets and gene sets.
 3. Install the required Python dependencies using `pip install -r requirements.txt`.
 4. Open the Jupyter notebook and run all cells sequentially.
+
+## Dataset
 
 - **Source:** [GEO – GSE247684](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247684)
 - **Original expression matrix:** 15,429 genes × 11,258 cells
