@@ -44,6 +44,8 @@ Place the downloaded files in the `gene_sets/` directory. Users should comply wi
 3. Install the required Python dependencies using `pip install -r requirements.txt`.
 4. Open the Jupyter notebook and run all cells sequentially.
 
+Dataset paths and environment configurations may require adjustment depending on the user's computing environment. Full reproducibility across different environments has not been independently tested.
+
 ## Dataset
 
 - **Source:** [GEO – GSE247684](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247684)
@@ -234,16 +236,17 @@ The trained logistic regression model was applied across all experimental condit
 
 | Condition | Mean predicted adaptation score |
 |---|---:|
-| C | 0.0125 |
-| T0008 | 0.6291 |
-| T0016 | 0.7756 |
-| T0032 | 0.9332 |
-| T0075 | 0.9780 |
-| T0150 | 0.9893 |
-| T0300 | 0.9881 |
-| T0600 | 0.9900 |
-| T1.2 | 0.9992 |
-| P1.2 | 0.8955 |
+| C | 0.0163 |
+| T0008 | 0.6099 |
+| T0016 | 0.7663 |
+| T0032 | 0.9346 |
+| T0075 | 0.9790 |
+| T0150 | 0.9875 |
+| T0300 | 0.9871 |
+| T0600 | 0.9913 |
+| T1.2 | 0.9993 |
+| P1.2 | 0.8916 |
+
 
 The predicted scores generally increased across the treatment conditions. P1.2 cells retained a substantial T1.2-like transcriptional signature.
 
@@ -306,3 +309,11 @@ Although further biological validation is necessary, this analytical framework p
 - Seaborn
 - Leiden clustering
 - PCA and UMAP
+
+## Project Purpose and Acknowledgments
+
+This project was independently developed for educational and portfolio purposes to gain practical experience in single-cell transcriptomics, computational biology, statistical analysis, and machine learning.
+
+The original experimental data were obtained from the publicly available GEO dataset GSE247684. All credit for the original experimental design and data generation belongs to the original researchers.
+
+The computational analyses presented in this repository are exploratory and are not intended to claim scientific novelty or establish experimentally validated mechanisms of drug resistance.
