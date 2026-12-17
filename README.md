@@ -288,14 +288,6 @@ Although further biological validation is necessary, this analytical framework p
 - Constructed gene signature-based and machine learning-based transcriptional adaptation scores.
 - Prioritized candidate adaptation-associated genes through differential expression and logistic regression coefficients.
 
-## Limitations and Future Work
-
-- Highly variable gene selection should be performed exclusively on the training dataset to prevent potential information leakage.
-- Cell-level random splitting does not establish generalizability across independent biological samples.
-- Differential expression results require replicate-aware statistical validation.
-- Predicted adaptation scores and candidate genes require independent experimental validation.
-- Future work could include cross-validation, external dataset validation, and trajectory inference to further investigate transcriptional changes during drug adaptation.
-
 ## Technologies Used
 
 - Python
