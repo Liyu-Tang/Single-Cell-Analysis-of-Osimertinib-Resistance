@@ -6,6 +6,14 @@ This project investigates transcriptional changes and cellular heterogeneity in 
 
 The objective is to characterize drug-associated cellular states, investigate biological pathways involved in treatment adaptation, identify potential adaptation-associated genes, and develop a machine learning model to quantify transcriptional adaptation across experimental conditions.
 
+## View the Notebook
+
+[![View in NBViewer](https://img.shields.io/badge/View-Notebook-orange)](YOUR_NBVIEWER_URL)
+
+The complete notebook, including source code,
+visualizations, and analysis results, is available
+through NBViewer for optimal rendering.
+
 ## Data Availability and Reproducibility
 
 The original datasets and Hallmark gene sets are not included in this repository. They can be obtained from the following public databases.
