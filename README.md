@@ -286,7 +286,6 @@ Although further biological validation is necessary, this analytical framework p
 - Identified 164 shared upregulated and 215 shared downregulated genes.
 - Achieved 98.23% cell-level classification accuracy using 2,000 highly variable genes.
 - Constructed gene signature-based and machine learning-based transcriptional adaptation scores.
-- Prioritized candidate adaptation-associated genes through differential expression and logistic regression coefficients.
 
 ## Technologies Used
 
