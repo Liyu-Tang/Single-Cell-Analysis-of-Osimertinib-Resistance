@@ -1,39 +1,249 @@
-# Single-Cell Analysis of Osimertinib Resistance
+# Single-Cell Transcriptomic Analysis of Lung Cancer Drug Adaptation
 
-## Overview
+## Project Overview
 
-Osimertinib is a targeted therapy used to treat EGFR-mutant lung cancer, but cancer cells can develop drug persistence and acquired resistance during treatment. Understanding the transcriptional changes associated with this adaptation may help identify genes and biological pathways involved in resistance.
+This project investigates transcriptional changes and cellular heterogeneity in PC9 lung cancer cells across different stages of osimertinib treatment using single-cell RNA sequencing (scRNA-seq) data.
 
-In this project, I used single-cell RNA sequencing data from PC9 lung cancer cells exposed to increasing concentrations of osimertinib. The dataset includes untreated control cells, cells collected across progressive dose-escalation conditions, cells adapted to 1.2 µM osimertinib (T1.2), and cells exposed acutely to 1.2 µM osimertinib (P1.2).
-
-I analyzed how gene expression and biological pathway activity change as cells adapt to increasing drug concentrations. Differential expression and pathway analyses were used to identify transcriptional features shared between persistent and adapted cells.
-
-Finally, I used machine learning to distinguish untreated (C) cells from fully adapted (T1.2) cells based on gene expression. Rather than predicting clinical treatment response, the model was used to investigate whether intermediate treatment and acute persister cells increasingly resemble the transcriptional state of fully adapted cells. This provides a way to explore potential molecular features associated with the transition from drug sensitivity toward persistence and acquired resistance.
+The objective is to characterize drug-associated cellular states, investigate biological pathways involved in treatment adaptation, identify potential adaptation-associated genes, and develop a machine learning model to quantify transcriptional adaptation across experimental conditions.
 
 ## Dataset
 
-Dataset: GSE247684 from GEO DataSets 
+- **Source:** [GEO – GSE247684](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247684)
+- **Original expression matrix:** 15,429 genes × 11,258 cells
+- **Matched dataset:** 4,208 cells × 15,429 genes
+- **Experimental conditions:** 10
+- **Data type:** Single-cell RNA sequencing (scRNA-seq)
 
-## Analysis
-### Quality control and preprocessing with Scanpy
-  Using the dataset from GEO DataSets, AnnData Object was created and normalizing the logarithmize. 
-### Highly variable gene selection
-The top 2000 highly variable genes are pretty concentrated. 
-### PCA and UMAP
-From the PCA, orig.ident which is the types of cell samples, control, T1.2 etc are pretty even mixed, and the mitochondria percentage count are also spread evenly. 
-From the UMAP, all the cell samples depending on orig.ident are cluster mostly invidually, and the percentage of mitochondria in the samples are also expressive in every cluster. 
-### Leiden clustering
-The leiden clustering which shows the discrete cells of k-nearest neighbor (KNN) graph of the high-dimensional data. It shows distinct groups as in different samples are cluster together. 
-- Pathway scoring
-- Differential expression
-- Pathway enrichment
-- Adaptation score
-- Machine-learning analysis
+The gene expression matrix was transposed and merged with the corresponding cell metadata using unique cell identifiers. All 4,208 cells in the metadata were successfully matched to the expression matrix.
 
-## Results
+| Condition | Number of cells |
+|---|---:|
+| C | 169 |
+| T0008 | 329 |
+| T0016 | 528 |
+| T0032 | 414 |
+| T0075 | 505 |
+| T0150 | 329 |
+| T0300 | 442 |
+| T0600 | 424 |
+| T1.2 | 395 |
+| P1.2 | 673 |
+| **Total** | **4,208** |
 
-Results will be summarized here.
+## Methodology
 
-## Tools
+### 1. Data Preprocessing and Quality Control
 
-Python, Scanpy, AnnData, pandas, NumPy, scikit-learn, gseapy
+The expression matrix and metadata were integrated into an AnnData object using Scanpy.
+
+Quality control metrics were calculated for each cell:
+
+- Number of detected genes (`n_genes_by_counts`)
+- Total RNA counts (`total_counts`)
+- Percentage of mitochondrial RNA counts (`pct_counts_mt`)
+
+Violin plots were constructed to examine the distributions of these metrics and assess cellular heterogeneity and potential low-quality cells.
+
+| QC metric | Mean | Median |
+|---|---:|---:|
+| Detected genes | 2,526 | 2,510 |
+| Total RNA counts | 5,730 | 5,537.5 |
+| Mitochondrial percentage | 8.57% | 8.31% |
+
+Scatter plots were used to investigate the relationship between total RNA counts, detected genes, and mitochondrial RNA percentages.
+
+Total-count normalization and logarithmic transformation were subsequently applied to reduce differences in sequencing depth and the influence of extremely large expression values.
+
+### 2. Highly Variable Gene Selection and PCA
+
+The top 2,000 highly variable genes were identified to capture informative transcriptional variation across cells.
+
+Principal Component Analysis (PCA) was performed to reduce the dimensionality of the expression data and identify major sources of transcriptional variation.
+
+The explained variance ratio was examined across the first 50 principal components.
+
+PCA visualizations were colored by experimental condition and mitochondrial RNA percentage to investigate potential relationships between transcriptional variation, treatment conditions, and cellular quality.
+
+### 3. UMAP and Leiden Clustering
+
+A nearest-neighbor graph was constructed using:
+
+- 15 nearest neighbors
+- First 20 principal components
+
+Uniform Manifold Approximation and Projection (UMAP) was applied to visualize transcriptional similarities between individual cells.
+
+Leiden clustering identified 15 transcriptionally distinct clusters across the 4,208 cells.
+
+Violin plots were generated for each cluster to examine differences in detected genes, total RNA counts, and mitochondrial RNA percentages.
+
+Cluster-specific marker genes were identified using the Wilcoxon rank-sum test and visualized through dot plots and heatmaps.
+
+### 4. Biological Pathway and Gene Program Analysis
+
+Hallmark gene sets were used to investigate biological processes potentially associated with drug adaptation.
+
+Gene program scores were calculated for individual cells using Scanpy's `score_genes` function.
+
+| Gene program | Biological relevance | Highest-scoring cluster |
+|---|---|---|
+| EMT | Cellular plasticity and phenotypic transition | Cluster 4 |
+| E2F targets | Cell cycle regulation and proliferation | Cluster 7 |
+| Hypoxia | Cellular response to low oxygen | Cluster 10 |
+| Glycolysis | Glucose metabolism | Cluster 8 |
+| Oxidative phosphorylation | Mitochondrial energy metabolism | Cluster 14 |
+
+Gene program scores were visualized using UMAP, violin plots, and standardized heatmaps across experimental conditions and Leiden clusters.
+
+Key observations:
+
+- Cluster 4 exhibited the highest mean EMT score.
+- EMT-associated expression was generally elevated in adapted conditions compared with the untreated control.
+- E2F activity was lower in treated conditions, suggesting reduced proliferation-associated transcriptional activity.
+- Hypoxia, glycolysis, and oxidative phosphorylation scores revealed metabolic heterogeneity across transcriptional clusters.
+
+These results suggest that drug adaptation may involve changes in cellular plasticity, proliferation, and metabolic programs.
+
+### 5. Differential Gene Expression Analysis
+
+Differential expression analysis was performed using the Wilcoxon rank-sum test to compare P1.2 and T1.2 against the untreated control (C).
+
+Genes were selected using the following thresholds:
+
+- Adjusted p-value < 0.05
+- Absolute log2 fold change > 1
+
+| Comparison | Upregulated genes | Downregulated genes |
+|---|---:|---:|
+| P1.2 vs. C | 377 | 620 |
+| T1.2 vs. C | 278 | 320 |
+| Shared genes | 164 | 215 |
+
+The overlapping differentially expressed genes were investigated to identify shared transcriptional signatures associated with drug adaptation.
+
+Examples of shared upregulated genes include:
+
+- NUPR1
+- DCLK2
+- ICAM1
+- IGFBP3
+- GPRC5A
+
+Examples of shared downregulated genes include HMGA2, LSAMP, MALL, and CAPN8.
+
+### 6. Functional Enrichment Analysis
+
+Functional enrichment analysis was conducted using GSEApy and Enrichr with the following databases:
+
+- KEGG 2021 Human
+- Gene Ontology Biological Process 2021
+
+Upregulated and downregulated genes were analyzed separately to investigate biological processes associated with treatment adaptation.
+
+Downregulated genes in P1.2 were associated with pathways including DNA replication and cell cycle regulation, while upregulated genes in T1.2 showed enrichment in pathways including TGF-beta signaling.
+
+### 7. Machine Learning Classification
+
+Logistic regression models were developed to distinguish untreated control cells (C) from T1.2 cells based on their gene expression profiles.
+
+The classification dataset consisted of 564 cells, with an 80/20 training and testing split.
+
+Two feature configurations were evaluated:
+
+| Model | Number of features | Training accuracy | Test accuracy |
+|---|---:|---:|---:|
+| Logistic Regression | 15,429 | 100% | 99.12% |
+| Logistic Regression + HVG | 2,000 | 100% | 98.23% |
+| StandardScaler + Logistic Regression + HVG | 2,000 | 100% | 98.23% |
+
+The results demonstrate that highly variable gene selection substantially reduced dimensionality while maintaining high classification accuracy within the dataset.
+
+### 8. Transcriptional Adaptation Score
+
+Two approaches were developed to quantify transcriptional adaptation:
+
+**Gene signature-based score**
+
+The expression scores of shared upregulated and downregulated genes were calculated to construct an adaptation-associated gene signature.
+
+Adaptation score = Shared upregulated gene score − Shared downregulated gene score
+
+**Machine learning-based score**
+
+The predicted probability of belonging to the T1.2 condition was used as a model-derived transcriptional adaptation score.
+
+The trained logistic regression model was applied across all experimental conditions.
+
+| Condition | Mean predicted adaptation score |
+|---|---:|
+| C | 0.0125 |
+| T0008 | 0.6291 |
+| T0016 | 0.7756 |
+| T0032 | 0.9332 |
+| T0075 | 0.9780 |
+| T0150 | 0.9893 |
+| T0300 | 0.9881 |
+| T0600 | 0.9900 |
+| T1.2 | 0.9992 |
+| P1.2 | 0.8955 |
+
+The predicted scores generally increased across the treatment conditions. P1.2 cells retained a substantial T1.2-like transcriptional signature.
+
+These scores represent model-derived transcriptional similarity rather than experimentally validated measurements of drug resistance.
+
+### 9. Candidate Gene Identification
+
+Logistic regression coefficients were extracted to identify genes contributing to the classification of adapted cells.
+
+Genes with positive model coefficients that were also shared upregulated genes in P1.2 and T1.2 were prioritized as potential adaptation-associated candidates.
+
+Examples include:
+
+- TPM1
+- CCDC80
+- RHOBTB3
+- HEG1
+- GADD45A
+- DAPK1
+- CALD1
+- TGFB2
+- IGFBP7
+
+This approach integrates statistical differential expression analysis with interpretable machine learning to prioritize genes for further biological investigation.
+
+## Key Findings
+
+- Identified 15 transcriptional clusters across 10 experimental conditions.
+- Characterized cellular heterogeneity through five biological gene programs.
+- Identified 164 shared upregulated and 215 shared downregulated genes.
+- Achieved 98.23% cell-level classification accuracy using 2,000 highly variable genes.
+- Constructed gene signature-based and machine learning-based transcriptional adaptation scores.
+- Prioritized candidate adaptation-associated genes through differential expression and logistic regression coefficients.
+
+## Limitations and Future Work
+
+- Highly variable gene selection should be performed exclusively on the training dataset to prevent potential information leakage.
+- Cell-level random splitting does not establish generalizability across independent biological samples.
+- Differential expression results require replicate-aware statistical validation.
+- Predicted adaptation scores and candidate genes require independent experimental validation.
+- Future work could include cross-validation, external dataset validation, and trajectory inference to further investigate transcriptional changes during drug adaptation.
+
+## Technologies Used
+
+- Python
+- Scanpy
+- AnnData
+- Pandas
+- NumPy
+- Scikit-learn
+- GSEApy
+- Matplotlib
+- Seaborn
+- Leiden clustering
+- PCA and UMAP
+
+## Conclusion
+
+This project integrates single-cell transcriptomic analysis, functional enrichment, and interpretable machine learning to investigate lung cancer cellular adaptation during osimertinib treatment.
+
+The findings highlight transcriptional heterogeneity and potential changes in cellular plasticity, proliferation, and metabolism, providing candidate gene signatures for further investigation of drug adaptation.
