@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scanpy
+anndata
+scikit-learn
+gseapy
+leidenalg
+igraph
