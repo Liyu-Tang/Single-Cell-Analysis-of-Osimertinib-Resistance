@@ -8,11 +8,9 @@ The objective is to characterize drug-associated cellular states, investigate bi
 
 ## View the Notebook
 
-[![View in NBViewer](https://nbviewer.org/github/Liyu-Tang/Single-Cell-Analysis-of-Osimertinib-Resistance/blob/main/Single_Cell_Transcriptomic_Analysis_of_Lung_Cancer_Drug_Adaptation.ipynb)](YOUR_NBVIEWER_URL)
+[![View in NBViewer](https://img.shields.io/badge/View-Notebook-orange)]([YOUR_NBVIEWER_URL](https://nbviewer.org/github/Liyu-Tang/Single-Cell-Analysis-of-Osimertinib-Resistance/blob/main/Single_Cell_Transcriptomic_Analysis_of_Lung_Cancer_Drug_Adaptation.ipynb))
 
-The complete notebook, including source code,
-visualizations, and analysis results, is available
-through NBViewer for optimal rendering.
+The complete notebook, including source code, visualizations, and analysis results, is available through NBViewer for optimal rendering.
 
 ## Data Availability and Reproducibility
 
