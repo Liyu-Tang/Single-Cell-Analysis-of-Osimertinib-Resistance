@@ -176,19 +176,39 @@ Downregulated genes in P1.2 were associated with pathways including DNA replicat
 
 ### 7. Machine Learning Classification
 
-Logistic regression models were developed to distinguish untreated control cells (C) from T1.2 cells based on their gene expression profiles.
+A logistic regression model was developed to distinguish untreated control cells (C) from T1.2 cells based on their gene expression profiles.
 
-The classification dataset consisted of 564 cells, with an 80/20 training and testing split.
+The classification dataset consisted of 564 cells, partitioned using a stratified 80/20 train-test split:
 
-Two feature configurations were evaluated:
+- Training dataset: 451 cells
+- Testing dataset: 113 cells
 
-| Model | Number of features | Training accuracy | Test accuracy |
-|---|---:|---:|---:|
-| Logistic Regression | 15,429 | 100% | 99.12% |
-| Logistic Regression + HVG | 2,000 | 100% | 98.23% |
-| StandardScaler + Logistic Regression + HVG | 2,000 | 100% | 98.23% |
+To prevent feature selection leakage, 2,000 highly variable genes (HVGs) were identified exclusively from the training dataset. The same selected genes were subsequently extracted from the testing dataset.
 
-The results demonstrate that highly variable gene selection substantially reduced dimensionality while maintaining high classification accuracy within the dataset.
+A scikit-learn pipeline combining StandardScaler and Logistic Regression was implemented to ensure that standardization parameters were learned exclusively from the training data.
+
+#### Model Performance
+
+| **Evaluation metric** | **Result** |
+|---|---:|
+| Original number of genes | 15,429 |
+| Selected highly variable genes | 2,000 |
+| Dimensionality reduction | 87.04% |
+| Training accuracy | 100% |
+| Testing accuracy | 98.23% |
+| Weighted F1-score | 0.98 |
+| ROC-AUC | 0.9993 |
+
+#### Confusion Matrix
+
+| | Predicted C | Predicted T1.2 |
+|---|---:|---:|
+| Actual C | 32 | 2 |
+| Actual T1.2 | 0 | 79 |
+
+The model correctly classified 111 out of 113 held-out test cells. These results demonstrate strong transcriptional separability between untreated control and T1.2 cells using a reduced set of gene expression features.
+
+Although the model achieved high cell-level classification performance, further validation using independent biological samples is required to establish its generalizability.
 
 ### 8. Transcriptional Adaptation Score
 
