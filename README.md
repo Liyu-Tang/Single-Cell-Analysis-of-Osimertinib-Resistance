@@ -314,6 +314,6 @@ Although further biological validation is necessary, this analytical framework p
 
 This project was independently developed for educational and portfolio purposes to gain practical experience in single-cell transcriptomics, computational biology, statistical analysis, and machine learning.
 
-The original experimental data were obtained from the publicly available GEO dataset GSE247684. All credit for the original experimental design and data generation belongs to the original researchers.
+The experimental data were obtained from the publicly available GEO dataset GSE247684, and the Hallmark gene sets were obtained from the Molecular Signatures Database (MSigDB). All credit for the original experimental design and data generation belongs to the original researchers.
 
 The computational analyses presented in this repository are exploratory and are not intended to claim scientific novelty or establish experimentally validated mechanisms of drug resistance.
